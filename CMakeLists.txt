@@ -27,5 +27,10 @@ add_executable(vector_tests tests/vector_test.cpp)
 target_include_directories(vector_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(vector_tests PRIVATE GTest::gtest_main)
 
+add_executable(matching_engine_tests tests/matching_engine_test.cpp)
+target_include_directories(matching_engine_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(matching_engine_tests PRIVATE GTest::gtest_main)
+
 include(GoogleTest)
 gtest_discover_tests(vector_tests)
+gtest_discover_tests(matching_engine_tests)
