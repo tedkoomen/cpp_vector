@@ -2,10 +2,32 @@
 using namespace std;
 
 struct DSU {
-    vector<int> p;
-    int add() { p.push_back(p.size()); return (int)p.size() - 1; }
-    int find(int x) { return p[x] == x ? x : p[x] = find(p[x]); }
-    void unite(int a, int b) { a = find(a); b = find(b); if (a != b) p[b] = a; }
+    vector<int> parent;
+    vector<unsigned char> rank;
+
+    int add() {
+        int id = (int)parent.size();
+        parent.push_back(id);
+        rank.push_back(0);
+        return id;
+    }
+
+    int find(int x) {
+        while (parent[x] != x) {
+            parent[x] = parent[parent[x]];
+            x = parent[x];
+        }
+        return x;
+    }
+
+    void unite(int a, int b) {
+        a = find(a);
+        b = find(b);
+        if (a == b) return;
+        if (rank[a] < rank[b]) swap(a, b);
+        parent[b] = a;
+        if (rank[a] == rank[b]) ++rank[a];
+    }
 };
 
 bool to_u64(const string& s, uint64_t& x) {
