@@ -129,8 +129,9 @@ int main() {
             auto it = owner.find(key(w[2], w[3]));
             if (it != owner.end()) {
                 auto& v = by_repo[dsu.find(it->second)];
-                for (auto p = lower_bound(v.begin(), v.end(), pair<uint64_t, uint64_t>{lo, 0});
-                     p != v.end() && p->first <= hi; ++p) {
+                pair<uint64_t, uint64_t> start = {lo, 0};
+                auto p = lower_bound(v.begin(), v.end(), start);
+                for (; p != v.end() && p->first <= hi; ++p) {
                     if (!first_out) cout << ' ';
                     cout << p->second;
                     first_out = false;
